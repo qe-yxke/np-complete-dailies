@@ -67,7 +67,7 @@ Requirements: **Node ≥ 18** for the tests; **Python 3** for the dev server
 
 ```bash
 # Serve locally with no-cache headers (edits show on refresh)
-npm run dev            # → http://localhost:8000   (python serve.py 8000)
+npm run dev            # → http://localhost:1024   (python serve.py 1024)
 
 # Run the engine test harnesses
 npm test               # both

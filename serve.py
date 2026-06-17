@@ -8,7 +8,7 @@ vercel.json). Share links resolve from the page's own URL, so nothing here
 needs to know the public hostname.
 
 Usage:
-    python serve.py [port]        # default port 8000
+    python serve.py [port]        # default port 1024
 """
 import sys
 import os
@@ -34,7 +34,7 @@ class DevHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 1024
     here = os.path.dirname(os.path.abspath(__file__))
     os.chdir(here)
 
