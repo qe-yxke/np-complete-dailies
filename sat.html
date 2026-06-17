@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daily 3-SAT puzzles: for each Boolean formula, decide whether the variables can be set to make every clause true." />
+  <meta name="theme-color" content="#0f1320" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NP-Complete Dailies" />
+  <meta property="og:title" content="3-SAT Daily" />
+  <meta property="og:description" content="Three logic formulas a day. Can each one be made true?" />
+  <meta name="twitter:card" content="summary" />
+  <title>3-SAT Daily · NP-Complete Dailies</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="brand" href="index.html">NP-Complete&nbsp;<span>Dailies</span></a>
+    <div class="nav-links">
+      <a href="hamiltonian.html">Hamiltonian</a>
+      <a href="partition.html">Partition</a>
+      <a href="sat.html" class="active">3-SAT</a>
+    </div>
+  </nav>
+
+  <div class="app">
+    <header class="page-head">
+      <h1>3-SAT&nbsp;Daily</h1>
+      <p class="tagline">Three logic formulas a day. Can each one be made true?</p>
+    </header>
+
+    <section class="board">
+      <div class="board-top">
+        <div class="puzzle-nav" id="puzzleNav"></div>
+        <div class="top-actions">
+          <button class="link-btn" id="freeBtn" type="button">🎲 Free play</button>
+          <button class="link-btn" id="helpBtn" type="button">How to play</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <div id="stage" class="stage stage-sat"></div>
+        <div class="graph-meta">
+          <span id="puzzleLabel">Puzzle 1 of 3</span>
+          <span id="statsLine"></span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <p class="prompt" id="prompt"></p>
+        <div class="guess-buttons">
+          <button class="guess-btn yes" id="guessYes" type="button"></button>
+          <button class="guess-btn no" id="guessNo" type="button"></button>
+        </div>
+        <div class="verdict" id="verdict" hidden></div>
+        <div class="post" id="post" hidden>
+          <button class="nav-btn" id="prevBtn" type="button">‹ Prev</button>
+          <button class="nav-btn" id="nextBtn" type="button">Next ›</button>
+        </div>
+        <div class="post" id="freePost" hidden>
+          <button class="nav-btn" id="newBtn" type="button">🎲 New puzzle</button>
+        </div>
+      </div>
+
+      <div class="results" id="results" hidden>
+        <h2>Today's results</h2>
+        <div class="results-grid" id="resultsGrid"></div>
+        <button class="copy-btn" id="copyBtn" type="button">📋 Copy Results</button>
+        <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+      </div>
+
+      <footer class="board-foot">
+        <span id="countdown">Next puzzles in —</span>
+        <span class="streak" id="streakInfo"></span>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal" id="helpModal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="helpClose" type="button" aria-label="Close">×</button>
+      <h2>3-SAT Daily</h2>
+      <p>You're shown a <strong>Boolean formula</strong> over 8 variables (A–H). It's a big
+         AND of clauses; each clause is an OR of three literals like
+         <code>(A ∨ ¬C ∨ F)</code>. A literal <code>¬C</code> means "C is false".</p>
+      <p>The formula is <strong>satisfiable</strong> if some assignment of true/false to the
+         variables makes <em>every</em> clause true at once. Decide whether such an
+         assignment exists.</p>
+      <p>Use the <strong>toggle panel</strong> to flip each variable T/F — clauses light up
+         green when satisfied and red when not. Turn them all green and you've proven it's
+         satisfiable. (Failing to find one doesn't prove it's impossible — that's the hard
+         part!)</p>
+      <p>After all three answers, the truth is revealed and you can <strong>Copy Results</strong>.
+         New formulas appear at midnight and are the same for everyone that day.</p>
+      <p class="tip">This is 3-SAT — the original NP-complete problem. With 8 variables and
+         ~40 clauses it sits right at the satisfiability threshold, so it's a genuine coin flip.</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="sat.js"></script>
+  <script src="daily.js"></script>
+  <script src="sat-game.js"></script>
+</body>
+</html>

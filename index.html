@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A daily dose of hard problems: three quick NP-complete puzzles each day — Hamiltonian cycles, Partition, and 3-SAT. Can you out-guess the worst case?" />
+  <meta name="theme-color" content="#0f1320" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NP-Complete Dailies" />
+  <meta property="og:title" content="NP-Complete Dailies" />
+  <meta property="og:description" content="Three quick NP-complete puzzles every day — Hamiltonian, Partition, and 3-SAT." />
+  <meta name="twitter:card" content="summary" />
+  <title>NP-Complete Dailies</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="brand" href="index.html">NP-Complete&nbsp;<span>Dailies</span></a>
+    <div class="nav-links">
+      <a href="hamiltonian.html">Hamiltonian</a>
+      <a href="partition.html">Partition</a>
+      <a href="sat.html">3-SAT</a>
+    </div>
+  </nav>
+
+  <div class="app">
+    <header class="page-head hub-head">
+      <h1>NP-Complete&nbsp;Dailies</h1>
+      <p class="tagline">A daily dose of hard problems. Three quick puzzles each — can you
+         out-guess the worst case?</p>
+    </header>
+
+    <div class="hub-cards">
+      <a class="hub-card" href="hamiltonian.html">
+        <div class="hub-icon">⬡</div>
+        <h2>Hamiltonian Daily</h2>
+        <p>Three graphs. For each, decide whether a cycle visits every vertex exactly once.</p>
+        <div class="hub-status" data-game="hamiltonian">Loading…</div>
+        <span class="hub-go">Play →</span>
+      </a>
+
+      <a class="hub-card" href="partition.html">
+        <div class="hub-icon">½</div>
+        <h2>Partition Daily</h2>
+        <p>Three number sets. For each, decide whether it splits into two equal-sum halves.</p>
+        <div class="hub-status" data-game="partition">Loading…</div>
+        <span class="hub-go">Play →</span>
+      </a>
+
+      <a class="hub-card" href="sat.html">
+        <div class="hub-icon">∧</div>
+        <h2>3-SAT Daily</h2>
+        <p>Three logic formulas. For each, decide whether the variables can be set to make it true.</p>
+        <div class="hub-status" data-game="sat">Loading…</div>
+        <span class="hub-go">Play →</span>
+      </a>
+    </div>
+
+    <footer class="hub-foot">
+      <span id="hubCountdown">Next puzzles in —</span>
+      <span class="muted">New puzzles every day at midnight, local time.</span>
+    </footer>
+  </div>
+
+  <script src="daily.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>

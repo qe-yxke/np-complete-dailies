@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daily Hamiltonian-cycle puzzles: for each graph, decide whether a single loop visits every vertex exactly once." />
+  <meta name="theme-color" content="#0f1320" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NP-Complete Dailies" />
+  <meta property="og:title" content="Hamiltonian Daily" />
+  <meta property="og:description" content="Three graphs a day. Does each one have a Hamiltonian cycle?" />
+  <meta name="twitter:card" content="summary" />
+  <title>Hamiltonian Daily · NP-Complete Dailies</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="brand" href="index.html">NP-Complete&nbsp;<span>Dailies</span></a>
+    <div class="nav-links">
+      <a href="hamiltonian.html" class="active">Hamiltonian</a>
+      <a href="partition.html">Partition</a>
+      <a href="sat.html">3-SAT</a>
+    </div>
+  </nav>
+
+  <div class="app">
+    <header class="page-head">
+      <h1>Hamiltonian&nbsp;Daily</h1>
+      <p class="tagline">Three graphs a day. Does each one have a Hamiltonian cycle?</p>
+    </header>
+
+    <section class="board">
+      <div class="board-top">
+        <div class="puzzle-nav" id="puzzleNav"></div>
+        <div class="top-actions">
+          <button class="link-btn" id="freeBtn" type="button">🎲 Free play</button>
+          <button class="link-btn" id="helpBtn" type="button">How to play</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <div id="stage" class="stage"></div>
+        <div class="graph-meta">
+          <span id="puzzleLabel">Puzzle 1 of 3</span>
+          <span id="statsLine"></span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <p class="prompt" id="prompt"></p>
+        <div class="guess-buttons">
+          <button class="guess-btn yes" id="guessYes" type="button"></button>
+          <button class="guess-btn no" id="guessNo" type="button"></button>
+        </div>
+        <div class="verdict" id="verdict" hidden></div>
+        <div class="post" id="post" hidden>
+          <button class="nav-btn" id="prevBtn" type="button">‹ Prev</button>
+          <button class="nav-btn" id="nextBtn" type="button">Next ›</button>
+        </div>
+        <div class="post" id="freePost" hidden>
+          <button class="nav-btn" id="newBtn" type="button">🎲 New puzzle</button>
+        </div>
+      </div>
+
+      <div class="results" id="results" hidden>
+        <h2>Today's results</h2>
+        <div class="results-grid" id="resultsGrid"></div>
+        <button class="copy-btn" id="copyBtn" type="button">📋 Copy Results</button>
+        <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+      </div>
+
+      <footer class="board-foot">
+        <span id="countdown">Next puzzles in —</span>
+        <span class="streak" id="streakInfo"></span>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal" id="helpModal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="helpClose" type="button" aria-label="Close">×</button>
+      <h2>Hamiltonian Daily</h2>
+      <p>A <strong>Hamiltonian cycle</strong> is a loop that visits <em>every</em> vertex
+         exactly once and returns to the start.</p>
+      <p>Each graph is connected and every vertex has at least two edges. For each of the
+         three graphs, decide whether such a cycle exists.</p>
+      <p>After all three answers, the truth is revealed (a real cycle is drawn in gold) and
+         you can <strong>Copy Results</strong>. New graphs appear at midnight and are the
+         same for everyone that day.</p>
+      <p class="tip">Tip: a graph with a "pinch point" (one vertex whose removal splits it)
+         can never have a Hamiltonian cycle.</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="graph.js"></script>
+  <script src="daily.js"></script>
+  <script src="ham-game.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "npc-dailies",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NP-Complete Dailies — a daily dose of hard problems: Hamiltonian cycles, Partition, and 3-SAT.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test.js && node test-sat.js",
+    "test:ham": "node test.js",
+    "test:sat": "node test-sat.js",
+    "calibrate": "node calibrate.js",
+    "calibrate:sat": "node calibrate-sat.js",
+    "dev": "python serve.py 8000",
+    "start": "python serve.py 8000"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

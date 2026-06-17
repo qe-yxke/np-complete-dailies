@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daily Partition puzzles: for each set of numbers, decide whether it splits into two groups with equal sums." />
+  <meta name="theme-color" content="#0f1320" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NP-Complete Dailies" />
+  <meta property="og:title" content="Partition Daily" />
+  <meta property="og:description" content="Three number sets a day. Can each one be split into two equal halves?" />
+  <meta name="twitter:card" content="summary" />
+  <title>Partition Daily · NP-Complete Dailies</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="brand" href="index.html">NP-Complete&nbsp;<span>Dailies</span></a>
+    <div class="nav-links">
+      <a href="hamiltonian.html">Hamiltonian</a>
+      <a href="partition.html" class="active">Partition</a>
+      <a href="sat.html">3-SAT</a>
+    </div>
+  </nav>
+
+  <div class="app">
+    <header class="page-head">
+      <h1>Partition&nbsp;Daily</h1>
+      <p class="tagline">Three number sets a day. Can each one be split into two equal halves?</p>
+    </header>
+
+    <section class="board">
+      <div class="board-top">
+        <div class="puzzle-nav" id="puzzleNav"></div>
+        <div class="top-actions">
+          <button class="link-btn" id="freeBtn" type="button">🎲 Free play</button>
+          <button class="link-btn" id="helpBtn" type="button">How to play</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <div id="stage" class="stage stage-partition"></div>
+        <div class="graph-meta">
+          <span id="puzzleLabel">Puzzle 1 of 3</span>
+          <span id="statsLine"></span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <p class="prompt" id="prompt"></p>
+        <div class="guess-buttons">
+          <button class="guess-btn yes" id="guessYes" type="button"></button>
+          <button class="guess-btn no" id="guessNo" type="button"></button>
+        </div>
+        <div class="verdict" id="verdict" hidden></div>
+        <div class="post" id="post" hidden>
+          <button class="nav-btn" id="prevBtn" type="button">‹ Prev</button>
+          <button class="nav-btn" id="nextBtn" type="button">Next ›</button>
+        </div>
+        <div class="post" id="freePost" hidden>
+          <button class="nav-btn" id="newBtn" type="button">🎲 New puzzle</button>
+        </div>
+      </div>
+
+      <div class="results" id="results" hidden>
+        <h2>Today's results</h2>
+        <div class="results-grid" id="resultsGrid"></div>
+        <button class="copy-btn" id="copyBtn" type="button">📋 Copy Results</button>
+        <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+      </div>
+
+      <footer class="board-foot">
+        <span id="countdown">Next puzzles in —</span>
+        <span class="streak" id="streakInfo"></span>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal" id="helpModal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="helpClose" type="button" aria-label="Close">×</button>
+      <h2>Partition Daily</h2>
+      <p>You're shown <strong>8 whole numbers</strong> from 1 to 100. Their total is always
+         even, so an even split is at least conceivable.</p>
+      <p>Decide whether the numbers can be divided into <strong>two groups with the same
+         sum</strong> (each group totalling half the overall sum). The groups don't have to
+         be the same size.</p>
+      <p>After all three answers, the truth is revealed — when a split exists, the two groups
+         are colour-coded — and you can <strong>Copy Results</strong>. New numbers appear at
+         midnight and are the same for everyone that day.</p>
+      <p class="tip">This is the classic PARTITION problem — NP-complete in general, but with
+         only 8 small numbers it's a fun coin-flip to judge by eye.</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="partition.js"></script>
+  <script src="daily.js"></script>
+  <script src="part-game.js"></script>
+</body>
+</html>

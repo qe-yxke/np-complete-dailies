@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="NP-Complete Dailies">
+  <rect width="32" height="32" rx="7" fill="#0f1320"/>
+  <!-- Hamiltonian-cycle motif: a hexagon ring of nodes -->
+  <g transform="translate(16 16)">
+    <polygon points="0,-9 7.8,-4.5 7.8,4.5 0,9 -7.8,4.5 -7.8,-4.5"
+             fill="none" stroke="#6ea8fe" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#ffd166">
+      <circle cx="0" cy="-9" r="2.4"/>
+      <circle cx="7.8" cy="-4.5" r="2.4"/>
+      <circle cx="7.8" cy="4.5" r="2.4"/>
+      <circle cx="0" cy="9" r="2.4"/>
+      <circle cx="-7.8" cy="4.5" r="2.4"/>
+      <circle cx="-7.8" cy="-4.5" r="2.4"/>
+    </g>
+  </g>
+</svg>

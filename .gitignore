@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Vercel
+.vercel/
+
+# Logs & OS cruft
+*.log
+.DS_Store
+Thumbs.db
+
+# Local env
+.env
+.env.*
+!.env.example
